@@ -312,6 +312,7 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=553643848]
+visible = false
 position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_jxted")
 
@@ -319,12 +320,14 @@ shape = SubResource("CircleShape2D_jxted")
 position = Vector2(0, 4)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="do_damage" unique_id=63057343]
+visible = false
 position = Vector2(3, 1)
 shape = SubResource("CircleShape2D_3htlj")
 
 [node name="take_damage" parent="." unique_id=1699602000 instance=ExtResource("4_hhv1h")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="take_damage" unique_id=1210141311]
+visible = false
 position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_a52fv")
 

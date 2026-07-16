@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://1pw12kwm5oul" path="res://dungeon_elements/objects_animated/dungeon_chest.png" id="1_0uh7q"]
 [ext_resource type="Script" uid="uid://cmpecqx6ux1r7" path="res://dungeon/chest/chest.gd" id="1_jkw85"]
+[ext_resource type="PackedScene" uid="uid://w1dg1y515cwf" path="res://dungeon/collectable/coin.tscn" id="2_y7067"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jkw85"]
 atlas = ExtResource("1_0uh7q")
@@ -87,20 +88,22 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_koo36"]
-size = Vector2(14, 15)
+size = Vector2(15, 15.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_urfl0"]
 size = Vector2(15.5, 17.25)
 
 [node name="chest" type="StaticBody2D" unique_id=128118316]
 script = ExtResource("1_jkw85")
+coin_scene = ExtResource("2_y7067")
+max_coins = 4
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=737747822]
 sprite_frames = SubResource("SpriteFrames_5ilra")
 animation = &"open"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1452048289]
-visible = false
+position = Vector2(0, 0.25)
 shape = SubResource("RectangleShape2D_koo36")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=238548088]

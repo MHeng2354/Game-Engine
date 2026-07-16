@@ -235,16 +235,19 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1656614008]
+visible = false
 shape = SubResource("CircleShape2D_a0ytv")
 
 [node name="do_damage" parent="." unique_id=273551396 instance=ExtResource("3_6326o")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="do_damage" unique_id=913740104]
+visible = false
 shape = SubResource("CircleShape2D_u2l51")
 
 [node name="take_damage" parent="." unique_id=1699602000 instance=ExtResource("4_57eei")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="take_damage" unique_id=308160586]
+visible = false
 shape = SubResource("CircleShape2D_2ui2u")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
