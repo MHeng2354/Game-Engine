@@ -66,6 +66,11 @@ animations = [{
 "name": &"closed",
 "speed": 10.0
 }, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_injso")
@@ -95,9 +100,7 @@ script = ExtResource("1_nywdg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2008639543]
 sprite_frames = SubResource("SpriteFrames_eiwhp")
-animation = &"closed"
-frame = 4
-frame_progress = 1.0
+animation = &"open"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1059408034]
 visible = false

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bnm1lqvtwitnn"
+path="res://.godot/imported/Scary Sailin.mp3-406f342054c15d9227b9bad7c120cb80.mp3str"
+
+[deps]
+
+source_file="res://scene/Scary Sailin.mp3"
+dest_files=["res://.godot/imported/Scary Sailin.mp3-406f342054c15d9227b9bad7c120cb80.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -3,10 +3,10 @@ extends CharacterBody2D
 
 @export var value: int = 1
 
-@export var min_pop_speed: float = 100.0
-@export var max_pop_speed: float = 160.0
-@export var friction: float = 120.0
-@export var bounce_strength: float = 0.80
+@export var min_pop_speed: float = 80.0
+@export var max_pop_speed: float = 120.0
+@export var friction: float = 110.0
+@export var bounce_strength: float = 0.90
 @export var pickup_delay: float = 0.3
 @export var minimum_speed: float = 3.0
 

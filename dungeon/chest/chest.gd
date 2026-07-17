@@ -9,8 +9,8 @@ signal toggled(active: bool)
 # ==========================
 
 @export var coin_scene: PackedScene
-@export var min_coins: int = 2
-@export var max_coins: int = 5
+@export var min_coins: int = 3
+@export var max_coins: int = 6
 
 
 # ==========================

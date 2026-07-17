@@ -88,10 +88,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_koo36"]
-size = Vector2(15, 15.5)
+size = Vector2(14, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_urfl0"]
-size = Vector2(15.5, 17.25)
+size = Vector2(15.3125, 15.21875)
 
 [node name="chest" type="StaticBody2D" unique_id=128118316]
 script = ExtResource("1_jkw85")
@@ -103,12 +103,11 @@ sprite_frames = SubResource("SpriteFrames_5ilra")
 animation = &"open"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1452048289]
-position = Vector2(0, 0.25)
+visible = false
 shape = SubResource("RectangleShape2D_koo36")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=238548088]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1117406307]
 visible = false
-position = Vector2(0.25, -0.375)
 shape = SubResource("RectangleShape2D_urfl0")
