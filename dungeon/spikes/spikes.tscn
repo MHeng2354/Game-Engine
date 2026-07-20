@@ -145,6 +145,7 @@ sprite_frames = SubResource("SpriteFrames_o8y6s")
 animation = &"down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=765342693]
+visible = false
 position = Vector2(-0.375, 0.3125)
 shape = SubResource("RectangleShape2D_yli0v")
 
@@ -152,4 +153,5 @@ shape = SubResource("RectangleShape2D_yli0v")
 repeat_damage = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="do_damage" unique_id=1433580922]
+visible = false
 shape = SubResource("RectangleShape2D_5kilc")

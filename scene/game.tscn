@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://rmlxw10mbryf" path="res://dungeon/breakable/pot.tscn" id="13_5g16k"]
 [ext_resource type="PackedScene" uid="uid://dklqoxwvxkevq" path="res://enemies/skull/skull.tscn" id="15_ve786"]
 [ext_resource type="PackedScene" uid="uid://5cijfhn5te0g" path="res://scene/sound.tscn" id="17_i6gbm"]
+[ext_resource type="AudioStream" uid="uid://ddrhg10vj4spd" path="res://Dark Boss.mp3" id="18_ux4dc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_81276"]
 texture = ExtResource("2_ve786")
@@ -298,6 +299,7 @@ position = Vector2(466, 419)
 position = Vector2(523, 316)
 
 [node name="sound" parent="." unique_id=329150606 instance=ExtResource("17_i6gbm")]
+stream = ExtResource("18_ux4dc")
 
 [connection signal="toggled" from="Environment/lever" to="Traps/spikes" method="_on_lever_toggled"]
 [connection signal="toggled" from="Environment/lever" to="Traps/spikes2" method="_on_lever_toggled"]

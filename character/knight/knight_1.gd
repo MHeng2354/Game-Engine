@@ -5,7 +5,7 @@ extends CharacterBody2D
 # MOVEMENT
 # ==========================
 
-@export var speed: float = 130.0
+@export var speed: float = 100.0
 
 
 # ==========================
