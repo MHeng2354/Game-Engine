@@ -13,6 +13,19 @@ extends CharacterBody2D
 # ==========================
 
 @export var max_health: int = 5
+
+var health: int = 5
+var coins: int = 0
+var keys: int = 0
+
+signal health_changed(
+	current_health: int,
+	max_health: int
+)
+
+signal coins_changed(amount: int)
+
+signal keys_changed(amount: int)
 @export var hurt_invulnerability_time: float = 0.5
 
 # Attack animation frames where do_damage is active.
@@ -33,8 +46,6 @@ extends CharacterBody2D
 # VARIABLES
 # ==========================
 
-var health: int
-
 var is_attacking: bool = false
 var is_hurt: bool = false
 var is_dead: bool = false
@@ -50,10 +61,17 @@ var facing_direction: Vector2 = Vector2.RIGHT
 # ==========================
 
 func _ready() -> void:
-	health = max_health
-
 	add_to_group("Player")
 
+	health = max_health
+
+	health_changed.emit(
+		health,
+		max_health
+	)
+
+	coins_changed.emit(coins)
+	keys_changed.emit(keys)
 	do_damage.deactivate()
 
 	animated_sprite.play("idle")
@@ -194,15 +212,20 @@ func take_damage(amount: int = 1) -> void:
 	if is_dead:
 		return
 
-	if is_hurt:
-		return
-
 	if not can_take_damage:
 		return
 
 	health -= amount
+	health = clampi(
+		health,
+		0,
+		max_health
+	)
 
-	print("Player HP: ", health)
+	health_changed.emit(
+		health,
+		max_health
+	)
 
 	if health <= 0:
 		die()

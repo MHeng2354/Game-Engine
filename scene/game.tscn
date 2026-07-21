@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://hfogoqfd06tb"]
 
 [ext_resource type="Texture2D" uid="uid://1qdbdp4fkyg6" path="res://dungeon_elements/dungeon_tileset.png" id="1_5kiuu"]
+[ext_resource type="Script" uid="uid://cd2gbqryadb5j" path="res://scene/game.gd" id="1_jhlss"]
+[ext_resource type="PackedScene" uid="uid://bneeg4wrormdg" path="res://ui.tscn" id="1_jrd6n"]
 [ext_resource type="Texture2D" uid="uid://je3ckgp8e772" path="res://dungeon_elements/Dungeon Gathering Free Version/Set 4.5.png" id="2_81276"]
 [ext_resource type="PackedScene" uid="uid://bla3hiutbavmf" path="res://character/knight/knight_1.tscn" id="2_dbls1"]
 [ext_resource type="Texture2D" uid="uid://bjfsgbalaxe70" path="res://dungeon_elements/Dungeon Gathering Free Version/Set 1.0.png" id="2_ve786"]
@@ -181,6 +183,9 @@ sources/2 = SubResource("TileSetAtlasSource_0lu6w")
 
 [node name="Node2D" type="Node2D" unique_id=2122755877]
 y_sort_enabled = true
+script = ExtResource("1_jhlss")
+
+[node name="UI" parent="." unique_id=1291318432 instance=ExtResource("1_jrd6n")]
 
 [node name="TileMap" type="TileMap" parent="." unique_id=271314680]
 tile_set = SubResource("TileSet_i6gbm")
@@ -215,6 +220,7 @@ position = Vector2(424, 408)
 
 [node name="chest" parent="Environment" unique_id=128118316 instance=ExtResource("10_yq8tf")]
 position = Vector2(536, 291)
+max_coins = 5
 
 [node name="StaticBody2D3" parent="Environment" unique_id=562593631 instance=ExtResource("11_sng2h")]
 position = Vector2(432, 368)
@@ -285,11 +291,13 @@ position = Vector2(824, 280)
 
 [node name="knight1" parent="." unique_id=763445615 instance=ExtResource("2_dbls1")]
 y_sort_enabled = true
-position = Vector2(416, 299)
+position = Vector2(425, 299)
 collision_mask = 3
 
 [node name="Camera2D" type="Camera2D" parent="knight1" unique_id=286924027]
 zoom = Vector2(6, 6)
+process_callback = 0
+position_smoothing_enabled = true
 
 [node name="rimuru" parent="." unique_id=1265494123 instance=ExtResource("5_p1ry8")]
 y_sort_enabled = true
@@ -306,3 +314,6 @@ stream = ExtResource("18_ux4dc")
 [connection signal="toggled" from="Environment/lever2" to="Traps/spikes3" method="_on_lever_toggled"]
 [connection signal="toggled" from="Environment/lever2" to="Traps/spikes4" method="_on_lever_toggled"]
 [connection signal="toggled" from="Environment/lever3" to="Traps/spikes5" method="_on_lever_toggled"]
+[connection signal="coins_changed" from="knight1" to="." method="_on_knight_1_coins_changed"]
+[connection signal="health_changed" from="knight1" to="." method="_on_knight_1_health_changed"]
+[connection signal="keys_changed" from="knight1" to="." method="_on_knight_1_keys_changed"]
