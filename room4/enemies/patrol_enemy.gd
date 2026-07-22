@@ -6,16 +6,21 @@ extends CharacterBody2D
 ## 复用仓库现成的伤害系统: do_damage.tscn + take_damage.tscn,
 ## 所以骑士的攻击能打它, 它的攻击能伤骑士, 零额外代码。
 ##
+## ⚠ Tiny Swords 的 Units 素材只有 Idle / Run / Attack, 没有 Hit / Death 动画帧,
+## 所以受击和死亡不靠切动画, 改用颜色闪烁 + 淡出实现, 见下面代码。
+##
 ## 场景树:
 ## PatrolEnemy (CharacterBody2D) [挂本脚本]
-## ├── AnimatedSprite2D          (动画名: idle, move, attack, hit, die
-## │                              ← 和骑士/slime同一套命名习惯,
-## │                              attack/hit/die 关掉 Loop)
-## ├── CollisionShape2D          (CircleShape2D 半径 5-6)
+## ├── AnimatedSprite2D          (动画名: idle, move, attack —— 只需要这三个
+## │                              来源: Warrior_Idle.png / Warrior_Run.png /
+## │                              Warrior_Attack1.png, 每帧 192x192,
+## │                              attack 关掉 Loop, idle/move 保持 Loop 开)
+## ├── CollisionShape2D          (CircleShape2D 半径 22, 不要用192px整张图那么大,
+## │                              素材本身留白多, 判定用小一点更贴近实际身形)
 ## ├── do_damage                 (实例化 res://scene/do_damage.tscn,
-## │                              position.x = 10, 它自带 CollisionShape 就调大小)
+## │                              position.x = 24, 它自带 CollisionShape 就调大小)
 ## └── take_damage               (实例化 res://scene/take_damage.tscn,
-##                                CollisionShape 盖住身体)
+##                                CollisionShape 半径调到约 22, 盖住身体)
 ##
 ## 碰撞设置: 本体 Layer = 1, Mask = 1(会被墙挡)
 ## 巡逻路点: 在关卡场景里放几个 Marker2D, 拖进检查器的 Waypoints 数组
@@ -25,10 +30,12 @@ enum State { PATROL, CHASE, ATTACK, HIT, DEAD }
 @export var patrol_speed: float = 30.0
 @export var chase_speed: float = 55.0
 @export var max_health: int = 3
-@export var detection_radius: float = 70.0
-@export var attack_radius: float = 18.0
+@export var detection_radius: float = 100.0
+@export var attack_radius: float = 30.0
 @export var attack_cooldown: float = 1.2
 @export var damage_area_duration: float = 0.2
+@export var hit_stagger_duration: float = 0.15  ## 受击后短暂僵直的时间
+@export var death_fade_duration: float = 0.4    ## 死亡淡出时间
 ## 在关卡里放 Marker2D 作为巡逻点, 按顺序拖进来(至少 2 个)
 @export var waypoints: Array[NodePath] = []
 
@@ -53,7 +60,6 @@ func _ready() -> void:
 	if points.size() < 2:
 		push_warning("PatrolEnemy: 巡逻点少于2个, 会原地站桩")
 	animated_sprite.play("idle")
-	animated_sprite.animation_finished.connect(_on_animation_finished)
 
 func _physics_process(_delta: float) -> void:
 	match state:
@@ -112,9 +118,6 @@ func _play_move_or_idle(dir: Vector2) -> void:
 		animated_sprite.flip_h = dir.x < 0
 		do_damage.scale.x = -1.0 if animated_sprite.flip_h else 1.0
 	var anim := "move" if velocity.length() > 1.0 else "idle"
-	# 素材没切 move 动画时回退到 idle, 不会报错
-	if not animated_sprite.sprite_frames.has_animation(anim):
-		anim = "idle"
 	if animated_sprite.animation != anim:
 		animated_sprite.play(anim)
 
@@ -124,6 +127,10 @@ func _start_attack() -> void:
 	velocity = Vector2.ZERO
 	animated_sprite.play("attack")
 	_do_attack_damage()
+	await animated_sprite.animation_finished
+	if state != State.DEAD:
+		state = State.CHASE
+		_restart_cooldown()
 
 func _do_attack_damage() -> void:
 	do_damage.activate()
@@ -131,6 +138,8 @@ func _do_attack_damage() -> void:
 	if state == State.DEAD:
 		do_damage.deactivate()
 		return
+	for area in do_damage.get_overlapping_areas():
+		print("检测到: ", area.name, " 属于: ", area.owner_entity.name if area.owner_entity else "无主人")
 	do_damage.damage_current_overlaps()
 	await get_tree().create_timer(damage_area_duration).timeout
 	do_damage.deactivate()
@@ -142,28 +151,29 @@ func take_damage(amount: int) -> void:
 	if health <= 0:
 		_die()
 		return
+	_flash_hit()
+
+func _flash_hit() -> void:
+	# 没有 hit 动画帧, 用红色闪烁代替: 短暂僵直 + 颜色变化, 结束后回到追击
 	state = State.HIT
 	do_damage.deactivate()
-	animated_sprite.play("hit")
+	var tween := create_tween()
+	tween.tween_property(animated_sprite, "modulate", Color(1, 0.4, 0.4), 0.05)
+	tween.tween_property(animated_sprite, "modulate", Color(1, 1, 1), 0.1)
+	await get_tree().create_timer(hit_stagger_duration).timeout
+	if state != State.DEAD:
+		state = State.CHASE
 
 func _die() -> void:
 	state = State.DEAD
 	do_damage.deactivate()
 	body_collision.set_deferred("disabled", true)
 	take_damage_area.get_node("CollisionShape2D").set_deferred("disabled", true)
-	animated_sprite.play("die")
-
-func _on_animation_finished() -> void:
-	match animated_sprite.animation:
-		"attack":
-			if state != State.DEAD:
-				state = State.CHASE
-				_restart_cooldown()
-		"hit":
-			if state != State.DEAD:
-				state = State.CHASE
-		"die":
-			queue_free()
+	# 没有 die 动画帧, 用淡出代替: 停在当前帧, 透明度渐变到 0
+	var tween := create_tween()
+	tween.tween_property(animated_sprite, "modulate:a", 0.0, death_fade_duration)
+	await tween.finished
+	queue_free()
 
 func _restart_cooldown() -> void:
 	await get_tree().create_timer(attack_cooldown).timeout
