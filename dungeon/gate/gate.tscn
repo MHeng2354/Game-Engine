@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cm50a3r6u2jfj" path="res://dungeon/gate/gate.gd" id="1_nywdg"]
 [ext_resource type="Texture2D" uid="uid://d0564x7gydid8" path="res://dungeon_elements/dungeon_objects_atlas.png" id="1_pglik"]
-[ext_resource type="Texture2D" uid="uid://bmpt3entehnls" path="res://dungeon_elements/objects_animated/dungeon_gate.png" id="2_fxaa1"]
+[ext_resource type="Texture2D" uid="uid://bmpt3entehnls" path="res://dungeon/gate/dungeon_gate.png" id="2_fxaa1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fxaa1"]
 atlas = ExtResource("2_fxaa1")
@@ -93,7 +93,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ivkvk"]
-size = Vector2(32, 25)
+size = Vector2(32, 16)
 
 [node name="gate" type="AnimatableBody2D" unique_id=580253196]
 script = ExtResource("1_nywdg")
@@ -103,9 +103,5 @@ sprite_frames = SubResource("SpriteFrames_eiwhp")
 animation = &"open"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1059408034]
-visible = false
-position = Vector2(0, 3.5)
+position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_ivkvk")
-
-[node name="checkplayer" type="RayCast2D" parent="." unique_id=763473974]
-target_position = Vector2(0, 23)

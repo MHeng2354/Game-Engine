@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://1ye22sdundce"]
 
-[ext_resource type="Texture2D" uid="uid://ctp1gfmkp0yjg" path="res://dungeon_elements/objects_animated/dungeon_button.png" id="1_8mc3x"]
+[ext_resource type="Texture2D" uid="uid://ctp1gfmkp0yjg" path="res://dungeon/button/dungeon_button.png" id="1_8mc3x"]
 [ext_resource type="Script" uid="uid://gp5sr5ge038w" path="res://dungeon/button/button.gd" id="1_gd2i4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gd2i4"]

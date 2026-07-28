@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://ee4yakytsltj"]
 
-[ext_resource type="Texture2D" uid="uid://b3k7xgwrjmmdg" path="res://dungeon_elements/monsters/dungeon_slime.png" id="1_bwbrm"]
+[ext_resource type="Texture2D" uid="uid://b3k7xgwrjmmdg" path="res://enemies/slime/dungeon_slime.png" id="1_bwbrm"]
 [ext_resource type="Script" uid="uid://0gk72evfj3c1" path="res://enemies/slime/slime.gd" id="1_ms0tw"]
-[ext_resource type="PackedScene" uid="uid://dajk030sfow7a" path="res://scene/do_damage.tscn" id="3_6326o"]
-[ext_resource type="PackedScene" uid="uid://co6lsi7is61pi" path="res://scene/take_damage.tscn" id="4_57eei"]
+[ext_resource type="PackedScene" uid="uid://dajk030sfow7a" path="res://Damage_Area/do_damage.tscn" id="3_6326o"]
+[ext_resource type="PackedScene" uid="uid://co6lsi7is61pi" path="res://Damage_Area/take_damage.tscn" id="4_57eei"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dqk0f"]
 atlas = ExtResource("1_bwbrm")
