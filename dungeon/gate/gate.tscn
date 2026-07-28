@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cm50a3r6u2jfj" path="res://dungeon/gate/gate.gd" id="1_nywdg"]
 [ext_resource type="Texture2D" uid="uid://d0564x7gydid8" path="res://dungeon_elements/dungeon_objects_atlas.png" id="1_pglik"]
-[ext_resource type="Texture2D" uid="uid://bmpt3entehnls" path="res://dungeon/gate/dungeon_gate.png" id="2_fxaa1"]
+[ext_resource type="Texture2D" uid="uid://bmpt3entehnls" path="res://dungeon_elements/objects_animated/dungeon_gate.png" id="2_fxaa1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fxaa1"]
 atlas = ExtResource("2_fxaa1")

@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://dajk030sfow7a"]
+[gd_scene format=3 uid="uid://c4ot5jv0dppqy"]
 
-[ext_resource type="Script" uid="uid://dwnh3aasu8u6b" path="res://Chin Yee Sui/overallscene/do_damage.gd" id="1_q5qck"]
+[ext_resource type="Script" uid="uid://dwnh3aasu8u6b" path="res://Damage_Area/do_damage.gd" id="1_q5qck"]
 
 [node name="do_damage" type="Area2D" unique_id=273551396]
 collision_layer = 4

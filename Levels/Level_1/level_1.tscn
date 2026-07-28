@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://hfogoqfd06tb"]
 
-[ext_resource type="Script" uid="uid://cd2gbqryadb5j" path="res://Levels/Level_1/level_1.gd" id="1_jpf6d"]
-[ext_resource type="PackedScene" uid="uid://bneeg4wrormdg" path="res://UI/ui.tscn" id="2_kqu4s"]
+[ext_resource type="PackedScene" uid="uid://bneeg4wrormdg" path="res://ui.tscn" id="2_kqu4s"]
 [ext_resource type="Texture2D" uid="uid://bjfsgbalaxe70" path="res://dungeon_elements/Dungeon Gathering Free Version/Set 1.0.png" id="3_bmyhu"]
 [ext_resource type="Texture2D" uid="uid://1qdbdp4fkyg6" path="res://dungeon_elements/dungeon_tileset.png" id="4_gqlel"]
 [ext_resource type="Texture2D" uid="uid://je3ckgp8e772" path="res://dungeon_elements/Dungeon Gathering Free Version/Set 4.5.png" id="5_smy0f"]
@@ -24,10 +23,69 @@
 [ext_resource type="PackedScene" uid="uid://de2ha30sh5ow5" path="res://dungeon/chest/big_chest.tscn" id="18_de8wl"]
 [ext_resource type="PackedScene" uid="uid://36ix6vclfg3" path="res://dungeon/breakable/pot_2.tscn" id="19_b6ljx"]
 [ext_resource type="PackedScene" uid="uid://b5mwln1paqemh" path="res://Goh_Mei_Heng/laser/crystal.tscn" id="19_gqlel"]
-[ext_resource type="PackedScene" uid="uid://5cijfhn5te0g" path="res://Levels/sound.tscn" id="19_ww80e"]
 [ext_resource type="PackedScene" uid="uid://np043hlyymts" path="res://Goh_Mei_Heng/Mirror/mirror.tscn" id="20_kqu4s"]
 [ext_resource type="PackedScene" uid="uid://der3typmma80q" path="res://Goh_Mei_Heng/laser/laser_turret_down.tscn" id="23_b6ljx"]
 [ext_resource type="PackedScene" uid="uid://ee4yakytsltj" path="res://enemies/slime/slime.tscn" id="23_smy0f"]
+[ext_resource type="PackedScene" uid="uid://5cijfhn5te0g" path="res://Levels/sound.tscn" id="27_de8wl"]
+
+[sub_resource type="GDScript" id="GDScript_5wvkk"]
+script/source = "extends Node2D
+
+
+# ==========================
+# NODE REFERENCES
+# ==========================
+
+@onready var player: CharacterBody2D = $knight1
+@onready var hud: Control = $UI/HUD
+
+
+# ==========================
+# READY
+# ==========================
+
+func _ready() -> void:
+	if not player.health_changed.is_connected(
+		hud.update_health
+	):
+		player.health_changed.connect(
+			hud.update_health
+		)
+
+	#if not player.coins_changed.is_connected(
+		#hud.update_coins
+	#):
+		#player.coins_changed.connect(
+			#hud.update_coins
+		#)
+
+	#if not player.keys_changed.is_connected(
+		#hud.update_keys
+	#):
+		#player.keys_changed.connect(
+			#hud.update_keys
+		#)
+
+	hud.update_health(
+		player.health,
+		player.max_health
+	)
+
+	#hud.update_coins(player.coins)
+	#hud.update_keys(player.keys)
+
+
+func _on_knight_1_health_changed(current_health: int, max_health: int) -> void:
+	pass # Replace with function body.
+
+
+func _on_knight_1_keys_changed(amount: int) -> void:
+	pass # Replace with function body.
+
+
+func _on_knight_1_coins_changed(amount: int) -> void:
+	pass # Replace with function body.
+"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_81276"]
 texture = ExtResource("3_bmyhu")
@@ -194,7 +252,7 @@ sources/2 = SubResource("TileSetAtlasSource_0lu6w")
 
 [node name="Node2D" type="Node2D" unique_id=2122755877]
 y_sort_enabled = true
-script = ExtResource("1_jpf6d")
+script = SubResource("GDScript_5wvkk")
 
 [node name="UI" parent="." unique_id=1291318432 instance=ExtResource("2_kqu4s")]
 visible = false
@@ -551,13 +609,14 @@ zoom = Vector2(5, 5)
 process_callback = 0
 position_smoothing_enabled = true
 
-[node name="sound" parent="." unique_id=329150606 instance=ExtResource("19_ww80e")]
-
 [node name="rimuru" parent="." unique_id=1265494123 instance=ExtResource("23_smy0f")]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(419, 286)
 collision_layer = 1
+
+[node name="sound" parent="." unique_id=329150606 instance=ExtResource("27_de8wl")]
+position = Vector2(256, 201)
 
 [connection signal="toggled" from="Puzzle/lever3" to="Puzzle/laser_turret_left2" method="set_active"]
 [connection signal="crystal_activated" from="Puzzle/crystal" to="Environment/gate" method="set_activated"]
