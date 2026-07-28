@@ -6,20 +6,19 @@
 [ext_resource type="Texture2D" uid="uid://je3ckgp8e772" path="res://dungeon_elements/Dungeon Gathering Free Version/Set 4.5.png" id="2_81276"]
 [ext_resource type="PackedScene" uid="uid://bla3hiutbavmf" path="res://character/knight/knight_1.tscn" id="2_dbls1"]
 [ext_resource type="Texture2D" uid="uid://bjfsgbalaxe70" path="res://dungeon_elements/Dungeon Gathering Free Version/Set 1.0.png" id="2_ve786"]
-[ext_resource type="PackedScene" uid="uid://d31815dh3fqwx" path="res://scene/flag.tscn" id="4_xlg7c"]
-[ext_resource type="PackedScene" uid="uid://cq4g5tvjxwbvx" path="res://dungeon/gate/gate.tscn" id="4_xwcet"]
-[ext_resource type="PackedScene" uid="uid://ee4yakytsltj" path="res://enemies/slime/slime.tscn" id="5_p1ry8"]
+[ext_resource type="PackedScene" uid="uid://cw6yvxii48he" path="res://Chin Yee Sui/overallscene/flaggreen.tscn" id="4_xlg7c"]
+[ext_resource type="PackedScene" uid="uid://cq4g5tvjxwbvx" path="res://Chin Yee Sui/gate/gate.tscn" id="4_xwcet"]
+[ext_resource type="PackedScene" uid="uid://ee4yakytsltj" path="res://Chin Yee Sui/enemi/slime/slime.tscn" id="5_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://f12bbdiuo3ob" path="res://dungeon/pillar/pillar.tscn" id="7_qpk70"]
 [ext_resource type="PackedScene" uid="uid://6i0m5actye4q" path="res://dungeon/spikes/spikes.tscn" id="8_17rxn"]
 [ext_resource type="PackedScene" uid="uid://t4j6o7j1vo4b" path="res://dungeon/lever/lever.tscn" id="9_yq8tf"]
-[ext_resource type="PackedScene" uid="uid://bjgr8wh20l8u4" path="res://dungeon/chest/chest.tscn" id="10_yq8tf"]
+[ext_resource type="PackedScene" uid="uid://bjgr8wh20l8u4" path="res://Chin Yee Sui/chest/chest.tscn" id="10_yq8tf"]
 [ext_resource type="PackedScene" uid="uid://op8678o1ucxt" path="res://dungeon/pillar/pillar2.tscn" id="11_sng2h"]
-[ext_resource type="PackedScene" uid="uid://de2ha30sh5ow5" path="res://dungeon/chest/big_chest.tscn" id="12_0lu6w"]
+[ext_resource type="PackedScene" uid="uid://de2ha30sh5ow5" path="res://Chin Yee Sui/chest/big_chest.tscn" id="12_0lu6w"]
 [ext_resource type="PackedScene" uid="uid://b20fgk6ho888w" path="res://dungeon/pillar/fire.tscn" id="12_5g16k"]
 [ext_resource type="PackedScene" uid="uid://rmlxw10mbryf" path="res://dungeon/breakable/pot.tscn" id="13_5g16k"]
 [ext_resource type="PackedScene" uid="uid://dklqoxwvxkevq" path="res://enemies/skull/skull.tscn" id="15_ve786"]
 [ext_resource type="PackedScene" uid="uid://5cijfhn5te0g" path="res://scene/sound.tscn" id="17_i6gbm"]
-[ext_resource type="AudioStream" uid="uid://ddrhg10vj4spd" path="res://Dark Boss.mp3" id="18_ux4dc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_81276"]
 texture = ExtResource("2_ve786")
@@ -307,7 +306,6 @@ position = Vector2(466, 419)
 position = Vector2(523, 316)
 
 [node name="sound" parent="." unique_id=329150606 instance=ExtResource("17_i6gbm")]
-stream = ExtResource("18_ux4dc")
 
 [connection signal="toggled" from="Environment/lever" to="Traps/spikes" method="_on_lever_toggled"]
 [connection signal="toggled" from="Environment/lever" to="Traps/spikes2" method="_on_lever_toggled"]

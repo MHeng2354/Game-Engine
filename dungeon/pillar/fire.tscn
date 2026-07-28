@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b20fgk6ho888w"]
 
-[ext_resource type="Texture2D" uid="uid://yqsy0qgo8ceo" path="res://dungeon_elements/objects_animated/dungeon_brazier.png" id="1_nodb5"]
+[ext_resource type="Texture2D" uid="uid://yqsy0qgo8ceo" path="res://dungeon/pillar/dungeon_brazier.png" id="1_nodb5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u5fr7"]
 atlas = ExtResource("1_nodb5")

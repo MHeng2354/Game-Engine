@@ -10,7 +10,6 @@ extends CharacterBody2D
 @export var pickup_delay: float = 0.3
 @export var minimum_speed: float = 3.0
 
-
 @onready var body_collision: CollisionShape2D = $CollisionShape2D
 @onready var pickup_area: Area2D = $PickupArea
 @onready var pickup_collision: CollisionShape2D = (
@@ -18,10 +17,8 @@ extends CharacterBody2D
 )
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-
 var collected: bool = false
 var can_be_collected: bool = false
-
 
 func _ready() -> void:
 	if not pickup_area.body_entered.is_connected(
@@ -65,7 +62,6 @@ func _physics_process(delta: float) -> void:
 		friction * delta
 	)
 
-
 func pop_out(direction: Vector2) -> void:
 	if direction.length_squared() < 0.01:
 		direction = Vector2.DOWN
@@ -80,7 +76,6 @@ func pop_out(direction: Vector2) -> void:
 	print("Coin direction: ", direction)
 	print("Coin velocity: ", velocity)
 
-
 func enable_pickup_after_delay() -> void:
 	await get_tree().create_timer(
 		pickup_delay
@@ -91,7 +86,6 @@ func enable_pickup_after_delay() -> void:
 
 	can_be_collected = true
 	pickup_area.set_deferred("monitoring", true)
-
 
 func _on_pickup_area_body_entered(
 	body: Node2D
@@ -117,7 +111,6 @@ func _on_pickup_area_body_entered(
 		body.add_coins(value)
 
 	animation_player.play("pickup")
-
 
 func _on_animation_finished(
 	animation_name: StringName

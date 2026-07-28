@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://t4j6o7j1vo4b"]
 
-[ext_resource type="Texture2D" uid="uid://d2qtqryyjwftb" path="res://dungeon_elements/objects_animated/dungeon_lever.png" id="1_3q165"]
+[ext_resource type="Texture2D" uid="uid://d2qtqryyjwftb" path="res://dungeon/lever/dungeon_lever.png" id="1_3q165"]
 [ext_resource type="Script" uid="uid://6laedmvahq1m" path="res://dungeon/lever/lever.gd" id="1_ek1xs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xryf4"]
@@ -96,6 +96,7 @@ size = Vector2(23.85721, 20.01712)
 script = ExtResource("1_ek1xs")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1364001119]
+scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_b8adl")
 animation = &"on"
 

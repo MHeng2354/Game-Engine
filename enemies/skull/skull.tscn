@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dklqoxwvxkevq"]
 
 [ext_resource type="Script" uid="uid://bm46jj18fwvpa" path="res://enemies/skull/skull.gd" id="1_75act"]
-[ext_resource type="Texture2D" uid="uid://sfya227kqxds" path="res://dungeon_elements/monsters/dungeon_flying_skull.png" id="1_gj8q5"]
-[ext_resource type="PackedScene" uid="uid://dajk030sfow7a" path="res://scene/do_damage.tscn" id="2_75act"]
-[ext_resource type="PackedScene" uid="uid://co6lsi7is61pi" path="res://scene/take_damage.tscn" id="3_22mie"]
+[ext_resource type="Texture2D" uid="uid://sfya227kqxds" path="res://enemies/skull/dungeon_flying_skull.png" id="1_gj8q5"]
+[ext_resource type="PackedScene" uid="uid://dajk030sfow7a" path="res://Damage_Area/do_damage.tscn" id="2_75act"]
+[ext_resource type="PackedScene" uid="uid://co6lsi7is61pi" path="res://Damage_Area/take_damage.tscn" id="3_22mie"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qa644"]
 atlas = ExtResource("1_gj8q5")

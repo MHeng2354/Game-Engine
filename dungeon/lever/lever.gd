@@ -8,16 +8,12 @@ signal toggled(active: bool)
 var player_near := false
 var active := false
 
-
 func _ready():
 	area_2d.body_entered.connect(_on_body_entered)
 	area_2d.body_exited.connect(_on_body_exited)
 
-
 func _process(delta):
-
 	if player_near and Input.is_action_just_pressed("interact"):
-
 		active = !active
 
 		if active:
@@ -27,16 +23,10 @@ func _process(delta):
 
 		toggled.emit(active)
 
-
-
 func _on_body_entered(body):
-
 	if body.is_in_group("Player"):
 		player_near = true
 
-
-
 func _on_body_exited(body):
-
 	if body.is_in_group("Player"):
 		player_near = false

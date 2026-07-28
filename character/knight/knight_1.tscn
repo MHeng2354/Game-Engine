@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c1pxcjwdlvvl3" path="res://character/knight/knight_1.gd" id="1_rjdi3"]
 [ext_resource type="Texture2D" uid="uid://bfwpo1yvubwe0" path="res://character/character.png" id="2_khso6"]
-[ext_resource type="PackedScene" uid="uid://dajk030sfow7a" path="res://scene/do_damage.tscn" id="3_ont0a"]
-[ext_resource type="PackedScene" uid="uid://co6lsi7is61pi" path="res://scene/take_damage.tscn" id="4_hhv1h"]
+[ext_resource type="PackedScene" uid="uid://dajk030sfow7a" path="res://Chin Yee Sui/overallscene/do_damage.tscn" id="3_ont0a"]
+[ext_resource type="PackedScene" uid="uid://co6lsi7is61pi" path="res://Chin Yee Sui/overallscene/take_damage.tscn" id="4_hhv1h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rjdi3"]
 atlas = ExtResource("2_khso6")
