@@ -1,18 +1,6 @@
 extends Control
-## Room4 自己的 HUD:血条 + 金币 + 药水数量。
-## 跟队友 UI/hud.gd 完全独立的场景/脚本,不共用节点也不共用UID,
-## 心形贴图直接沿用队友原本那两张png当 full/empty texture 就好(不是共用同一个节点)。
-##
-## 场景树:
-## Room4HUD (CanvasLayer)          [场景根节点, 不挂脚本]
-## └── HUD (Control)               [挂本脚本]
-##     ├── Hearts (HBoxContainer)
-##     │   ├── Heart1..Heart5 (TextureRect, 64x64)
-##     ├── CoinIcon (TextureRect)
-##     ├── CoinCount (Label)
-##     └── PotionDisplay (HBoxContainer)   (锚点/offset 自己调到画面左下角)
-##         ├── PotionIcon (TextureRect)
-##         └── PotionCount (Label)
+## Room4 自己的 HUD:血条 + 金币 + 药水数量 + 暂停菜单。
+## 暂停这块是从队友 ui.gd 合并进来的, 逻辑不变, 只是换了挂载位置。
 
 @export var full_heart_texture: Texture2D
 @export var empty_heart_texture: Texture2D
@@ -31,13 +19,21 @@ extends Control
 @onready var potion_icon: TextureRect = $PotionDisplay/PotionIcon
 @onready var potion_count: Label = $PotionDisplay/PotionCount
 
+@onready var pause_button: TextureButton = $PauseButton
+@onready var pause_menu: Control = $PauseMenu
+
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
 	if potion_icon_texture != null:
 		potion_icon.texture = potion_icon_texture
 
 	update_health(5, 5)
 	update_coins(0)
 	update_potions(0)
+
+	pause_menu.hide()
+	pause_button.pressed.connect(_on_pause_button_pressed)
 
 func update_health(current_health: int, max_health: int) -> void:
 	for index in range(hearts.size()):
@@ -53,3 +49,30 @@ func update_coins(amount: int) -> void:
 func update_potions(amount: int) -> void:
 	potion_count.text = "x%d" % amount
 	potion_display.visible = amount > 0
+
+func _on_pause_button_pressed() -> void:
+	if get_tree().paused:
+		resume_game()
+	else:
+		pause_game()
+
+func _on_resume_button_pressed() -> void:
+	resume_game()
+
+func _on_restart_button_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+func _on_main_menu_button_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://Scenes/MainMenu.tscn")
+
+func pause_game() -> void:
+	get_tree().paused = true
+	pause_button.hide()
+	pause_menu.show()
+
+func resume_game() -> void:
+	get_tree().paused = false
+	pause_menu.hide()
+	pause_button.show()

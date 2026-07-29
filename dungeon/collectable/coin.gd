@@ -96,7 +96,7 @@ func _on_pickup_area_body_entered(
 	if not can_be_collected:
 		return
 
-	if not body.is_in_group("Player"):
+	if not (body.is_in_group("Player") or body.is_in_group("player")):
 		return
 
 	collected = true
