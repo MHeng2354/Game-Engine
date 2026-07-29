@@ -8,8 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://be5a5ajj8vty" path="res://room4/objects/PressurePlate.tscn" id="4_x3fwa"]
 [ext_resource type="PackedScene" uid="uid://bxu8bbboex3a7" path="res://room4/objects/PlateDoor.tscn" id="5_f7344"]
 [ext_resource type="PackedScene" uid="uid://c5p3spjxkoj76" path="res://room4/enemies/PatrolEnemy.tscn" id="8_1e42b"]
-[ext_resource type="PackedScene" uid="uid://bneeg4wrormdg" path="res://ui.tscn" id="9_sg7hi"]
 [ext_resource type="PackedScene" uid="uid://btjdetllqpu6" path="res://room4/objects/RoomExit.tscn" id="9_wf5xj"]
+[ext_resource type="PackedScene" uid="uid://tckssgwlq7ih" path="res://room4/hud/hud.tscn" id="10_5xlsd"]
+[ext_resource type="PackedScene" uid="uid://g5cju4e7gxw4" path="res://room4/objects/merchant.tscn" id="11_twnyb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sodji"]
 texture = ExtResource("1_r0y7c")
@@ -2405,8 +2406,6 @@ motion_mode = 1
 zoom = Vector2(2, 2)
 script = SubResource("GDScript_a1q2n")
 
-[node name="UI" parent="." unique_id=1291318432 instance=ExtResource("9_sg7hi")]
-
 [node name="Marker2D" type="Marker2D" parent="." unique_id=436540925]
 position = Vector2(169, 249)
 
@@ -2423,3 +2422,12 @@ waypoints = Array[NodePath]([NodePath("../Marker2D"), NodePath("../Marker2D2"), 
 [node name="RoomExit" parent="." unique_id=624007568 instance=ExtResource("9_wf5xj")]
 position = Vector2(716.99994, 420)
 scale = Vector2(0.4, 0.4)
+
+[node name="Hud" parent="." unique_id=148244219 instance=ExtResource("10_5xlsd")]
+
+[node name="Merchant" parent="." unique_id=1645613380 instance=ExtResource("11_twnyb")]
+position = Vector2(583, 121)
+scale = Vector2(0.4, 0.4)
+popup_path = NodePath("../Hud/ShopPopup")
+
+[editable path="Hud"]
