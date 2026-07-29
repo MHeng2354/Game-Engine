@@ -4,6 +4,27 @@ signal health_changed(current_health: int, max_health: int)
 signal stamina_changed(current_stamina: float, max_stamina: float)
 signal player_died
 
+signal coins_changed(amount: int)
+signal keys_changed(amount: int)
+
+var coins: int = 0
+var keys: int = 0
+
+func add_coins(amount: int) -> void:
+	coins += amount
+	coins_changed.emit(coins)
+
+func spend_coins(amount: int) -> bool:
+	if coins < amount:
+		return false
+	coins -= amount
+	coins_changed.emit(coins)
+	return true
+
+func add_keys(amount: int) -> void:
+	keys += amount
+	keys_changed.emit(keys)
+
 @export var movement_speed: float = 180.0
 @export var sprint_speed: float = 290.0
 

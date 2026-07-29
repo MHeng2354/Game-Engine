@@ -79,9 +79,8 @@ func _try_purchase() -> void:
 			if player.has_method("add_keys"):
 				player.add_keys(1)
 		RewardType.HEAL:
-			if "health" in player:
-				player.health = min(player.health + 1, player.max_health)
-				player.health_changed.emit(player.health, player.max_health)
+			if player.has_method("heal"):
+				player.heal(1)
 		RewardType.POTION, RewardType.CUSTOM:
 			pass # 药水数量记在 Room4 自己身上(room_4.gd), 不记进共用的 knight_1.gd
 
@@ -91,11 +90,11 @@ func _try_purchase() -> void:
 			sold_out = true
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player"):
+	if body.is_in_group("player"):
 		player = body
 		player_near = true
 
 func _on_body_exited(body: Node2D) -> void:
-	if body.is_in_group("Player"):
+	if body.is_in_group("player"):
 		player_near = false
 		_close_shop()

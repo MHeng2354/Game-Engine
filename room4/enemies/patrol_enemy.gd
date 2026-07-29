@@ -43,7 +43,7 @@ enum State { PATROL, CHASE, ATTACK, HIT, DEAD }
 @onready var body_collision: CollisionShape2D = $CollisionShape2D
 @onready var do_damage: DoDamage = $do_damage
 @onready var take_damage_area: TakeDamage = $take_damage
-@onready var player: Node2D = get_tree().get_first_node_in_group("Player")
+@onready var player: Node2D = get_tree().get_first_node_in_group("player")
 
 var state: State = State.PATROL
 var health: int
@@ -144,7 +144,7 @@ func _do_attack_damage() -> void:
 	await get_tree().create_timer(damage_area_duration).timeout
 	do_damage.deactivate()
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, _source_position: Vector2 = Vector2.ZERO, _knockback_force: float = 0.0) -> void:
 	if state == State.DEAD:
 		return
 	health -= amount
