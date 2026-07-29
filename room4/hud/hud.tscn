@@ -72,9 +72,9 @@ vertical_alignment = 1
 [node name="PotionDisplay" type="HBoxContainer" parent="hud" unique_id=340763428]
 layout_mode = 0
 offset_left = 104.0
-offset_top = 480.0
+offset_top = 880.0
 offset_right = 179.0
-offset_bottom = 550.0
+offset_bottom = 950.0
 pivot_offset = Vector2(104, 500)
 
 [node name="PotionIcon" type="TextureRect" parent="hud/PotionDisplay" unique_id=1179554678]
